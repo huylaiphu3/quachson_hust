@@ -25,12 +25,9 @@ The run takes a few seconds. It prints the model, gains and metrics (in Vietname
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Hanging<br/>α ≈ 180°] --> B[Swing-up<br/>energy pumping]
-    B -->|"|α| < 20°"| C[Stabilization<br/>LQR]
-    C -->|"|α| > 45°"| B
-```
+1. **Swing-up:** from hanging (α ≈ 180°), pump energy into the pendulum until it is within 20° of upright.
+2. **Stabilization:** switch to LQR and hold the pendulum upright.
+3. **Recovery:** if it falls more than 45° from upright, go back to swing-up.
 
 The two thresholds differ on purpose: the gap stops the controller from chattering between modes.
 
